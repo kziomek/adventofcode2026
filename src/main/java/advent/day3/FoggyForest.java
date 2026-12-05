@@ -29,14 +29,19 @@ public class FoggyForest {
             return 0;
         }
         int colLength = grid[0].length;
+        int rowLength = grid.length;
         for (int col2 = col + 1; col2 < colLength; col2++) {
-            if (grid[row][col2] == '#') {
-                int distance = col2 - col;
-                if (isTree(grid, row + distance, col) && isTree(grid, row + distance, col2)) {
-                    squareCount++;
-                    System.out.println("[" + row + "," + col + "][" + row + "," + col2 + "] distance: " + distance);
-                    System.out.println("[" + (row + distance) + "," + col + "][" + (row + distance) + "," + col2 + "]");
-                    System.out.println();
+            for (int row2 = row; row2 < rowLength; row2++) {
+                if (grid[row2][col2] == '#') {
+                    int colDistance = col2 - col;
+                    int rowDistance = row2 - row;
+                    if (isTree(grid, row + colDistance, col - rowDistance)
+                        && isTree(grid, row2 + colDistance, col2 - rowDistance)) {
+                        squareCount++;
+                        System.out.println("[" + row + "," + col + "][" + row2 + "," + col2 + "] colDistance: " + colDistance);
+                        System.out.println("[" + (row + colDistance) + "," + (col - rowDistance) + "][" + (row2 + colDistance) + "," + (col2 - rowDistance) + "]");
+                        System.out.println();
+                    }
                 }
             }
 
@@ -45,7 +50,7 @@ public class FoggyForest {
     }
 
     private static boolean isTree(char[][] grid, int row, int col) {
-        if (row >= grid.length || col >= grid[0].length) {
+        if (row >= grid.length || col >= grid[0].length || row < 0 || col < 0) {
             return false;
         } else {
             return grid[row][col] == '#';
@@ -63,7 +68,7 @@ public class FoggyForest {
     }
 
     private static char[][] loadForestGrid() throws IOException {
-//        return Files.readAllLines(Path.of("src/main/resources/advent/day3/example_30_1.txt"))
+//        return Files.readAllLines(Path.of("src/main/resources/advent/day3/example_p2_196_1.txt"))
         return Files.readAllLines(Path.of("src/main/resources/advent/day3/input.txt"))
             .stream()
             .map(String::toCharArray)
