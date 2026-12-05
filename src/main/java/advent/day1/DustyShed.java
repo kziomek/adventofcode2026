@@ -11,8 +11,8 @@ public class DustyShed {
 
 
     static void main() throws IOException {
-//        List<Integer> numbers = loadNumbers("src/main/resources/advent/day1/example.txt");
-        List<Integer> numbers = loadNumbers("src/main/resources/advent/day1/input.txt");
+        List<Integer> numbers = loadNumbers("src/main/resources/advent/day1/example.txt");
+//        List<Integer> numbers = loadNumbers("src/main/resources/advent/day1/input.txt");
         System.out.println(numbers);
 
         Map<Integer, Integer> counts = new HashMap<>();
@@ -24,14 +24,21 @@ public class DustyShed {
             }
         }
 
+        int maxMultiplied = pollThreeMaxMultiplied(new HashMap<>(counts));
+        int minMultiplied = pollThreeMinMultiplied(new HashMap<>(counts));
+        System.out.println("Max Multiplied: " + maxMultiplied);
+        System.out.println("Min Multiplied: " + minMultiplied);
+
+    }
+
+    private static int pollThreeMaxMultiplied(Map<Integer, Integer> counts) {
         int multiplied = 1;
         for (int i = 1; i <= 3; i++) {
             int key = pollMax(counts);
             counts.remove(key);
             multiplied *= key;
         }
-        System.out.println("Multiplied: " + multiplied);
-
+        return multiplied;
     }
 
     private static int pollMax(Map<Integer, Integer> counts) {
@@ -46,6 +53,29 @@ public class DustyShed {
         }
 
         return maxKey;
+    }
+
+    private static int pollThreeMinMultiplied(Map<Integer, Integer> counts) {
+        int multiplied = 1;
+        for (int i = 1; i <= 3; i++) {
+            int key = pollMin(counts);
+            counts.remove(key);
+            multiplied *= key;
+        }
+        return multiplied;
+    }
+
+    private static int pollMin(Map<Integer, Integer> counts) {
+        int minValue = Integer.MAX_VALUE;
+        int minKey = 0;
+        for (Integer key : counts.keySet()) {
+            int value = counts.get(key);
+            if (value < minValue) {
+                minValue = value;
+                minKey = key;
+            }
+        }
+        return minKey;
     }
 
     private static List<Integer> loadNumbers(String path) throws IOException {
