@@ -74,14 +74,9 @@ public class PerilousPier {
 
     static void main() throws IOException {
 
-        List<String> barcodes = Files.readAllLines(Path.of("src/main/resources/advent/day4/input1.txt"));
-        int count = 0;
-        for (String barcode : barcodes) {
-            int patternSize = patternSize(barcode);
-            System.out.println(barcode + " " + patternSize);
-            count += patternSize;
-        }
-        System.out.println("Pattern size: " + count);
+        List<String> barcodes = Files.readAllLines(Path.of("src/main/resources/advent/day4/input.txt"));
+        part2(barcodes);
+//        part1(barcodes);
 
 
 //        String input = "rgbrgbrgbr";
@@ -92,5 +87,27 @@ public class PerilousPier {
 //        String input = "???";
 //        String input = "yg";
 //        patternSize(input);
+    }
+
+    private static void part1(List<String> barcodes) {
+        int count = 0;
+        for (String barcode : barcodes) {
+            int patternSize = patternSize(barcode);
+            System.out.println(barcode + " " + patternSize);
+            count += patternSize;
+        }
+        System.out.println("Pattern size: " + count);
+    }
+
+    private static void part2(List<String> barcodes) {
+
+        StringBuilder sb = new StringBuilder();
+        for (String barcode : barcodes) {
+            sb.append(barcode);
+        }
+        String barcode = sb.toString();
+
+        int patternSize = patternSize(barcode);
+        System.out.println("Pattern size: " + patternSize);
     }
 }
