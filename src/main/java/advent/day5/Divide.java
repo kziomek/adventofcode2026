@@ -13,7 +13,12 @@ public class Divide implements Button {
         if (input.isEmpty()) {
             return input;
         }
-        return String.valueOf(Math.floorDiv(Integer.parseInt(input),divisor));
+        String result = String.valueOf(Math.floorDiv(Integer.parseInt(input),divisor));
+        if (result.equals("0")){
+            return "";
+        } else {
+            return result;
+        }
     }
 
     @Override

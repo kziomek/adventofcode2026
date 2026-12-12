@@ -4,22 +4,17 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
-import java.util.stream.Stream;
 
 
 public class RhythmicFactory {
 
 
     static void main() throws IOException {
-        System.out.println(new Divide(7).press("118"));
-        System.out.println(new Divide(7).press("16"));
-        System.out.println(new Multiply(11).press("0"));
-        System.out.println(new Multiply(11).press("123"));
 
-        testWithInput();
+        testWithExampleInput();
 
-        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/example.txt")).split(" "))
-//        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/input.txt")).split(" "))
+//        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/example.txt")).split(" "))
+        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/input.txt")).split(" "))
             .map(ButtonFactory::create)
             .toList();
 
@@ -30,7 +25,7 @@ public class RhythmicFactory {
     private static void part2(List<Button> buttons) {
         Set<String> numbers = new HashSet<>();
         int depth = 0;
-        collect(buttons, numbers, depth + 1,"");
+        collect(buttons, numbers, depth + 1, "");
 
         int total = 0;
         System.out.println(numbers);
@@ -39,19 +34,23 @@ public class RhythmicFactory {
                 total += Integer.parseInt(number);
             }
         }
-        System.out.println("Total part1 : " + total);
-
-
+        System.out.println("Total part2 : " + total);
     }
 
     private static void collect(List<Button> buttons, Set<String> collectedNumbers, int depth, String number) {
-        collectedNumbers.add(number);
-        if (depth>3) {
+        System.out.println("Depth " +depth + " number " + number);
+        if (collectedNumbers.contains(number)) {
             return;
         }
+        if (!number.equals("") && Integer.parseInt(number) > 9999) {
+            System.out.println("return 9999");
+            return;
+        }
+        collectedNumbers.add(number);
+
         for (Button button : buttons) {
             String numberCalculated = button.press(number);
-            collect(buttons, collectedNumbers, depth+1, numberCalculated);
+            collect(buttons, collectedNumbers, depth + 1, numberCalculated);
         }
     }
 
@@ -86,7 +85,7 @@ public class RhythmicFactory {
         System.out.println("Total part1 : " + total);
     }
 
-    private static void testWithInput() throws IOException {
+    private static void testWithExampleInput() throws IOException {
         List<String> lines = Files.lines(Path.of("src/main/resources/advent/day5/test.txt")).toList();
         for (String line : lines) {
             String[] split = line.split(":");
