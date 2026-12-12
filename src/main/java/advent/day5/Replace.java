@@ -1,17 +1,20 @@
 package advent.day5;
 
 public class Replace implements Button {
-    char oldChar;
-    char newChar;
+    String oldChar;
+    String newChar;
 
-    public Replace(char oldChar, char newChar) {
+    public Replace(String oldChar, String newChar) {
         this.oldChar = oldChar;
         this.newChar = newChar;
     }
 
     @Override
     public String press(String input) {
-        return input.replace(oldChar, newChar);
+        if (input.isEmpty() && oldChar.equals("0")) {
+            return newChar;
+        }
+        return input.replaceAll(oldChar, newChar);
     }
 
     @Override

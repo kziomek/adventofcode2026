@@ -3,28 +3,63 @@ package advent.day5;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Stream;
+
 
 public class RhythmicFactory {
 
 
     static void main() throws IOException {
+        System.out.println(new Divide(7).press("118"));
+        System.out.println(new Divide(7).press("16"));
+        System.out.println(new Multiply(11).press("0"));
+        System.out.println(new Multiply(11).press("123"));
 
         testWithInput();
 
+//        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/example.txt")).split(" "))
         List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/input.txt")).split(" "))
             .map(ButtonFactory::create)
             .toList();
 
         System.out.println(buttons);
-        String result = apply(buttons);
-        System.out.println(result);
+        part1(buttons);
+    }
+
+    private static void part1(List<Button> buttons) {
+        int total = 0;
+        Set<String> numbers = new HashSet<>();
+        for (int i = 0; i < buttons.size(); i++) {
+            for (int j = 0; j < buttons.size(); j++) {
+                for (int k = 0; k < buttons.size(); k++) {
+                    List<Button> threeButtons = new ArrayList<>();
+                    threeButtons.add(buttons.get(i));
+                    threeButtons.add(buttons.get(j));
+                    threeButtons.add(buttons.get(k));
+                    numbers.add(apply(threeButtons));
+                }
+                List<Button> twoButtons = new ArrayList<>();
+                twoButtons.add(buttons.get(i));
+                twoButtons.add(buttons.get(j));
+                numbers.add(apply(twoButtons));
+
+            }
+            List<Button> oneButtons = new ArrayList<>();
+            oneButtons.add(buttons.get(i));
+            numbers.add(apply(oneButtons));
+        }
+        System.out.println(numbers);
+        for (String number : numbers) {
+            if (!number.isEmpty()) {
+                total += Integer.parseInt(number);
+            }
+        }
+        System.out.println("Total part1 : " + total);
     }
 
     private static void testWithInput() throws IOException {
-        List<String> lines = Files.lines(Path.of("src/main/resources/advent/day5/example.txt")).toList();
+        List<String> lines = Files.lines(Path.of("src/main/resources/advent/day5/test.txt")).toList();
         for (String line : lines) {
             String[] split = line.split(":");
             String expectedResult = split[0];
@@ -47,6 +82,7 @@ public class RhythmicFactory {
         for (Button button : buttons) {
             input = button.press(input);
         }
+        System.out.println(input + " " + buttons);
         return input;
     }
 }

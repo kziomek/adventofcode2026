@@ -29,7 +29,7 @@ public class ButtonFactory {
     private static Button createReplaceButton(String input) {
         String extractedOld = input.substring(input.indexOf('-') - 1, input.indexOf('-'));
         String extractedNew = input.substring(input.indexOf('>') + 1, input.indexOf('>') + 2);
-        return new Replace(extractedOld.charAt(0), extractedNew.charAt (0));
+        return new Replace(extractedOld, extractedNew);
     }
 
     private static Button createDivideButton(String input) {
