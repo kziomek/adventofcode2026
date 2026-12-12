@@ -10,11 +10,12 @@ import java.util.Set;
 public class PerilousPier {
 
     private static int patternSize(String barcode) {
+        System.out.println("Barcode: " +barcode);
         int distinctColours = countDistinctColours(barcode);
 
 
         char[] pattern = null;
-        for (int patternSize = distinctColours; patternSize < barcode.length(); patternSize++) {
+        for (int patternSize = distinctColours; patternSize <= barcode.length(); patternSize++) {
             try {
                 pattern = applyPattern(barcode, patternSize);
             } catch (RuntimeException ex) {
@@ -32,7 +33,7 @@ public class PerilousPier {
     private static char[] applyPattern(String barcode, int patternSize) {
         char[] pattern = new char[patternSize];
         for (int i = 0; i < pattern.length; i++) {
-            pattern[i] = 'X';
+            pattern[i] = '?';
         }
 
         for (int i = 0; i < barcode.length(); i++) {
@@ -41,7 +42,7 @@ public class PerilousPier {
                 continue;
             }
             int pos = i % pattern.length;
-            if (pattern[pos] == 'X') {
+            if (pattern[pos] == '?') {
                 pattern[pos] = colour;
             }
             if ((pattern[pos] != colour)) {
@@ -73,7 +74,7 @@ public class PerilousPier {
 
     static void main() throws IOException {
 
-        List<String> barcodes = Files.readAllLines(Path.of("src/main/resources/advent/day4/example.txt"));
+        List<String> barcodes = Files.readAllLines(Path.of("src/main/resources/advent/day4/input1.txt"));
         int count = 0;
         for (String barcode : barcodes) {
             int patternSize = patternSize(barcode);
@@ -89,6 +90,7 @@ public class PerilousPier {
 //        String input = "??bg?v??";
 //        String input = "??b?????";
 //        String input = "???";
+//        String input = "yg";
 //        patternSize(input);
     }
 }
