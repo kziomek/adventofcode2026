@@ -18,13 +18,41 @@ public class RhythmicFactory {
 
         testWithInput();
 
-//        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/example.txt")).split(" "))
-        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/input.txt")).split(" "))
+        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/example.txt")).split(" "))
+//        List<Button> buttons = Arrays.stream(Files.readString(Path.of("src/main/resources/advent/day5/input.txt")).split(" "))
             .map(ButtonFactory::create)
             .toList();
 
         System.out.println(buttons);
-        part1(buttons);
+        part2(buttons);
+    }
+
+    private static void part2(List<Button> buttons) {
+        Set<String> numbers = new HashSet<>();
+        int depth = 0;
+        collect(buttons, numbers, depth + 1,"");
+
+        int total = 0;
+        System.out.println(numbers);
+        for (String number : numbers) {
+            if (!number.isEmpty()) {
+                total += Integer.parseInt(number);
+            }
+        }
+        System.out.println("Total part1 : " + total);
+
+
+    }
+
+    private static void collect(List<Button> buttons, Set<String> collectedNumbers, int depth, String number) {
+        collectedNumbers.add(number);
+        if (depth>3) {
+            return;
+        }
+        for (Button button : buttons) {
+            String numberCalculated = button.press(number);
+            collect(buttons, collectedNumbers, depth+1, numberCalculated);
+        }
     }
 
     private static void part1(List<Button> buttons) {
@@ -82,7 +110,7 @@ public class RhythmicFactory {
         for (Button button : buttons) {
             input = button.press(input);
         }
-        System.out.println(input + " " + buttons);
+//        System.out.println(input + " " + buttons);
         return input;
     }
 }
