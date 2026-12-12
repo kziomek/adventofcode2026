@@ -10,6 +10,9 @@ public class Append implements Button {
 
     @Override
     public String press(String input) {
+        if (input.isEmpty()){
+            return value;
+        }
         return input + value;
     }
 
