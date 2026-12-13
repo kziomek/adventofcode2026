@@ -11,16 +11,24 @@ public class ObscuredAirfield {
         // Map of all nodes
         // update neighbours
 
-//        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/example.txt");
-        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/input.txt");
+        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/example.txt");
+//        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/input.txt");
 
-        String middleValue = findMiddle(graph);
+        List<Map<String, Integer>>  distancesList = findDistancesList(graph);
+        String middleValue =  findDistancesList(distancesList);
         System.out.println("Middle value " + middleValue);
-
 
     }
 
-    private static String findMiddle(Map<String, Node> graph) {
+    private static String findDistancesList(List<Map<String, Integer>> distancesList) {
+        int maxDistance = findMaxDistance(distancesList.get(0));
+        System.out.println("Max distance " + maxDistance);
+        int middleDistance = maxDistance / 2;
+        String middleValue = findMiddleValue(distancesList, middleDistance);
+        return middleValue;
+    }
+
+    private static List<Map<String, Integer>> findDistancesList(Map<String, Node> graph) {
         List<Node> corners = new ArrayList<>();
         for (Node node : graph.values()) {
             if (node.neighbours.size() == 2) {
@@ -32,10 +40,8 @@ public class ObscuredAirfield {
         for (Node corner : corners) {
             distancesList.add(calculateDistances(graph, corner));
         }
-        int maxDistance = findMaxDistance(distancesList.get(0));
-        System.out.println("Max distance " + maxDistance);
-        int middleDistance = maxDistance / 2;
-        String middleValue = findMiddleValue(distancesList, middleDistance);
+        return distancesList;
+
 
 
 //        Map<String, Integer> distances = calculateDistances(graph, corners.get(0));
@@ -44,7 +50,7 @@ public class ObscuredAirfield {
         // find distance from a corner to last element with BDF
         // middle is distance /2
         // Intersection of middle elements from all corners gives us middle element
-        return middleValue;
+
     }
 
     private static String findMiddleValue(List<Map<String, Integer>> distancesList, int middleDistance) {
