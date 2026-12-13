@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class Node {
-    private String value;
+    String value;
     Set<Node> neighbours = new HashSet<>();
 
     public Node(String value) {
