@@ -14,9 +14,15 @@ public class ObscuredAirfield {
         Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/example.txt");
 //        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/input.txt");
 
+
         List<Map<String, Integer>>  distancesList = findDistancesList(graph);
+        System.out.println("Distances List");
+        System.out.println(distancesList);
+
         String middleValue =  findDistancesList(distancesList);
         System.out.println("Middle value " + middleValue);
+
+
 
     }
 
