@@ -11,8 +11,8 @@ public class ObscuredAirfield {
         // Map of all nodes
         // update neighbours
 
-        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/example.txt");
-//        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/input.txt");
+//        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/example.txt");
+        Map<String, Node> graph = buildGraph("src/main/resources/advent/day6/input.txt");
 
 
         List<Map<String, Integer>> distancesList = findDistancesList(graph);
@@ -33,7 +33,7 @@ public class ObscuredAirfield {
 
 
         for (Map<String, Integer> distanceMap : distancesList) {
-            populateGrid(distanceMap, graph, "7");
+            populateGrid(distanceMap, graph, "2026");
 //            break; //TODO REMOVE ME
 
         }
@@ -86,9 +86,15 @@ public class ObscuredAirfield {
     }
 
     private static String findCoordinateForLight(String[][] grid, String lightNumber) {
-        int i1 = 11, j1 = 20;
-        int i2 = 10, j2 = 22;
-        int i3 = 12, j3 = 20;
+//        int i1 = 11, j1 = 20;
+//        int i2 = 10, j2 = 22;
+//        int i3 = 12, j3 = 20;
+
+        int i1 = 47, j1 = 30;
+        int i2 = 29, j2 = 59;
+        int i3 = 56, j3 = 35;
+
+
         int v = -1, w = -1;
         boolean iMatch = false;
         boolean jMatch = false;
