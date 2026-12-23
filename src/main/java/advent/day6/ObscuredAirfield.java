@@ -22,82 +22,53 @@ public class ObscuredAirfield {
         String middleValue = findDistancesList(distancesList);
         System.out.println("Middle value " + middleValue);
 
-        String coordinates = findCoordinate(distancesList, graph);
-//        System.out.println(coordinates);
+//        String coordinates = findCoordinate(distancesList, graph, "7", new int[][]{{},{11, 20}, {10, 22}, {12, 20}});
+        String coordinates = findCoordinate(distancesList, graph, "2026", new int[][]{{},{47, 30}, {29, 59}, {56, 35}});
+        System.out.println("Result part 2: " + coordinates);
 
 
     }
 
-    private static String findCoordinate(List<Map<String, Integer>> distancesList, Map<String, Node> graph) {
-        //create grid size of squrt graph size
-
-
+    private static String findCoordinate(List<Map<String, Integer>> distancesList, Map<String, Node> graph, String lightNumber, int[][] knownPositions) {
+        String coordinates = null;
         for (Map<String, Integer> distanceMap : distancesList) {
-            populateGrid(distanceMap, graph, "2026");
-//            break; //TODO REMOVE ME
-
+            coordinates = populateGrid(distanceMap, graph, lightNumber, knownPositions, new int[]{0, 1});
+            if (coordinates != null) {
+                return coordinates;
+            }
+            coordinates = populateGrid(distanceMap, graph, lightNumber, knownPositions, new int[]{1, 0});
+            if (coordinates != null) {
+                return coordinates;
+            }
         }
-
-
-        // For each corner from list
-        // populate grid with layers distance from point 0,0 -> 0, 1, 2
-        // adjust grid by coordinate ID 1
-        // if ID 1 2 3 do not match then continue to next corner
-        // return coordinates for 2026
         return null;
     }
 
-    private static void populateGrid(Map<String, Integer> distanceMap, Map<String, Node> graph, String lightNumber) {
+    private static String populateGrid(Map<String, Integer> distanceMap, Map<String, Node> graph, String lightNumber, int[][] knownPositions, int[] flip) {
         int gridSize = (int) Math.sqrt(graph.size());
-
 
         System.out.println(distanceMap);
         int maxDistance = findMaxDistance(distanceMap);
         System.out.println(maxDistance);
         Map<Integer, List<String>> distanceListMap = invertDistanceMap(distanceMap);
 
-
         String[][] grid = new String[gridSize][gridSize];
         grid[0][0] = distanceListMap.get(0).get(0);
-        grid[0][1] = distanceListMap.get(1).get(0);
-        grid[1][0] = distanceListMap.get(1).get(1);
-        for (int dist = 2; dist <= maxDistance; dist++) { // TODO layer 1 can be initiated in 2 different ways
+        grid[flip[0]][flip[1]] = distanceListMap.get(1).get(0);
+        grid[flip[1]][flip[0]] = distanceListMap.get(1).get(1);
+        for (int dist = 2; dist <= maxDistance; dist++) {
             populateLayer(grid, dist, distanceListMap, graph);
         }
         printGrid(grid);
         System.out.println();
-        findCoordinateForLight(grid, lightNumber);
-
-
-        // FLIP GRID
-        System.out.println("Flipped grid");
-        grid = new String[gridSize][gridSize];
-        grid[0][0] = distanceListMap.get(0).get(0);
-        grid[1][0] = distanceListMap.get(1).get(0);
-        grid[0][1] = distanceListMap.get(1).get(1);
-        for (int dist = 2; dist <= maxDistance; dist++) { // TODO layer 1 can be initiated in 2 different ways
-            populateLayer(grid, dist, distanceListMap, graph);
-        }
-        printGrid(grid);
-        findCoordinateForLight(grid,lightNumber);
-
-
-//        System.out.println(grid);
+        return findCoordinateForLight(grid, lightNumber, knownPositions);
     }
 
-    private static String findCoordinateForLight(String[][] grid, String lightNumber) {
-//        int i1 = 11, j1 = 20;
-//        int i2 = 10, j2 = 22;
-//        int i3 = 12, j3 = 20;
-
-        int i1 = 47, j1 = 30;
-        int i2 = 29, j2 = 59;
-        int i3 = 56, j3 = 35;
-
-
+    private static String findCoordinateForLight(String[][] grid, String lightNumber, int[][] knownPositions) {
+        int i1 = knownPositions[1][0], j1 = knownPositions[1][1] ;
+        int i2 = knownPositions[2][0], j2 = knownPositions[2][1];
+        int i3 = knownPositions[3][0], j3 = knownPositions[3][1];
         int v = -1, w = -1;
-        boolean iMatch = false;
-        boolean jMatch = false;
 
         // calculate vector
         for (int i = 0; i < grid.length; i++) {
@@ -129,11 +100,10 @@ public class ObscuredAirfield {
             }
         }
 
-        System.out.println("find coordinates for " +lightNumber);
+        System.out.println("find coordinates for " + lightNumber);
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid.length; j++) {
                 if (grid[i][j].equals(lightNumber)) {
-                    System.out.println("" + (i + v) + "," + (j + w));
                     return "" + (i + v) + "," + (j + w);
                 }
             }
