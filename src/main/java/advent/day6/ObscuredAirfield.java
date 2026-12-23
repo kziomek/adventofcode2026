@@ -32,9 +32,8 @@ public class ObscuredAirfield {
         //create grid size of squrt graph size
 
 
-
         for (Map<String, Integer> distanceMap : distancesList) {
-            populateGrid(distanceMap, graph);
+            populateGrid(distanceMap, graph, "7");
 //            break; //TODO REMOVE ME
 
         }
@@ -48,7 +47,7 @@ public class ObscuredAirfield {
         return null;
     }
 
-    private static void populateGrid( Map<String, Integer> distanceMap, Map<String, Node> graph) {
+    private static void populateGrid(Map<String, Integer> distanceMap, Map<String, Node> graph, String lightNumber) {
         int gridSize = (int) Math.sqrt(graph.size());
 
 
@@ -66,6 +65,9 @@ public class ObscuredAirfield {
             populateLayer(grid, dist, distanceListMap, graph);
         }
         printGrid(grid);
+        System.out.println();
+        findCoordinateForLight(grid, lightNumber);
+
 
         // FLIP GRID
         System.out.println("Flipped grid");
@@ -77,9 +79,61 @@ public class ObscuredAirfield {
             populateLayer(grid, dist, distanceListMap, graph);
         }
         printGrid(grid);
+        findCoordinateForLight(grid,lightNumber);
 
 
 //        System.out.println(grid);
+    }
+
+    private static String findCoordinateForLight(String[][] grid, String lightNumber) {
+        int i1 = 11, j1 = 20;
+        int i2 = 10, j2 = 22;
+        int i3 = 12, j3 = 20;
+        int v = -1, w = -1;
+        boolean iMatch = false;
+        boolean jMatch = false;
+
+        // calculate vector
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid.length; j++) {
+                if (grid[i][j].equals("1")) {
+                    v = i1 - i;
+                    w = j1 - j;
+                }
+            }
+        }
+
+        //verify flip and orientation is correct
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid.length; j++) {
+                if (grid[i][j].equals("2")) {
+                    if (i + v == i2 && j + w == j2) {
+                        System.out.println("Position 2 matching");
+                    } else {
+                        return null;
+                    }
+                }
+                if (grid[i][j].equals("3")) {
+                    if (i + v == i3 && j + w == j3) {
+                        System.out.println("Position 3 matching");
+                    } else {
+                        return null;
+                    }
+                }
+            }
+        }
+
+        System.out.println("find coordinates for " +lightNumber);
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid.length; j++) {
+                if (grid[i][j].equals(lightNumber)) {
+                    System.out.println("" + (i + v) + "," + (j + w));
+                    return "" + (i + v) + "," + (j + w);
+                }
+            }
+        }
+
+        return null;
     }
 
     private static void printGrid(String[][] grid) {
@@ -116,9 +170,10 @@ public class ObscuredAirfield {
         // then allocate those matching 1 neighbours - edges
         Set<String> allocatedValues = new HashSet<>();
         for (String unallocatedNodeValue : unallocatedNodeValues) {
-            if (allocate(graph, grid, unallocatedNodeValue, points, 2)){
+            if (allocate(graph, grid, unallocatedNodeValue, points, 2)) {
                 allocatedValues.add(unallocatedNodeValue);
-            };
+            }
+            ;
         }
         for (String unallocatedNodeValue : unallocatedNodeValues) {
             if (allocatedValues.contains(unallocatedNodeValue)) {
@@ -143,10 +198,10 @@ public class ObscuredAirfield {
     private static int matchNeighbours(Map<String, Node> graph, String[][] grid, String unallocatedNodeValue, Coordinate point) {
         int matchCount = 0;
         for (Node neighbour : graph.get(unallocatedNodeValue).neighbours) {
-            if (point.i - 1 >= 0 && neighbour.value.equals(grid[point.i - 1][point.j]) ) {
+            if (point.i - 1 >= 0 && neighbour.value.equals(grid[point.i - 1][point.j])) {
                 matchCount++;
             }
-            if (point.j - 1 >= 0 &&neighbour.value.equals(grid[point.i][point.j - 1]) ) {
+            if (point.j - 1 >= 0 && neighbour.value.equals(grid[point.i][point.j - 1])) {
                 matchCount++;
             }
         }
